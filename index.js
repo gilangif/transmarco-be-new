@@ -12,6 +12,6 @@ app.use(express.urlencoded({ limit: "200mb", extended: true }))
 app.use(router)
 app.use(err)
 
-app.listen(PORT, () => {
-  console.log(`# SERVER LISTENING ON HTTP://LOCALHOST:${PORT}`)
-})
+app.listen(PORT, () => console.log(`# SERVER LISTENING ON HTTP://LOCALHOST:${PORT}`))
+
+
