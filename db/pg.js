@@ -8,16 +8,10 @@ const SUPABASE_SECRET_KEY = "sb_publishable_u6ckaICwMSkq3smyZp7HCQ_5XG7mCa8"
 
 const DATABASE_URL = `postgresql://postgres.lubbajobiwbvkzbsmnmu:${SUPABASE_PASSWORD}@aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres`
 
-const pool = new Pool({
-  connectionString: DATABASE_URL,
-  ssl: {rejectUnauthorized: false,
-  },
-})
+const pool = new Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } })
 
 export async function findAll() {
-  const query = `SELECT * FROM users;`
-
-  const { rows } = await pool.query(query)
+  const { rows } = await pool.query(`SELECT * FROM users;`)
 
   return rows
 }
